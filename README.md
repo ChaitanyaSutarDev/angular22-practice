@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Angular Practice Web Application
 
 A responsive multi-page web application developed using Angular. This project demonstrates practical implementation of Angular concepts, component-based architecture, routing, data binding, event handling, conditional rendering, and financial calculations.
@@ -170,3 +171,6 @@ Software Developer | Angular & .NET Developer
 ⭐ If you find this project useful, feel free to explore the source code and learn from the implementation.
 
 **Thank you for visiting my project!**
+=======
+# Angular 22 Practice Project
+>>>>>>> d5d71308fa42711ac704711fd544313406957339
