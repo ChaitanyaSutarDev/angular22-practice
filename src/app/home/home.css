@@ -1,0 +1,104 @@
+
+/* Home Section */
+.home-container {
+    min-height: calc(100vh - 75px);
+    padding: 80px 8%;
+    background: linear-gradient(135deg, #111827, #0f172a);
+    text-align: center;
+    color: #f8fafc;
+}
+
+/* Main Heading */
+.home-container h1 {
+    font-size: 42px;
+    font-weight: 700;
+    color: #f8fafc;
+    margin-bottom: 18px;
+    letter-spacing: -1px;
+}
+
+/* Subtitle */
+.home-container > p {
+    font-size: 17px;
+    color: #94a3b8;
+    margin-bottom: 65px;
+    line-height: 1.7;
+}
+
+/* Feature Container */
+.feature {
+    max-width: 1150px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+/* Feature Cards */
+.feature-card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 38px 28px;
+    text-align: left;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+/* Card Heading */
+.feature-card h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #60a5fa;
+    margin-bottom: 16px;
+}
+
+/* Card Description */
+.feature-card p {
+    font-size: 14px;
+    color: #cbd5e1;
+    line-height: 1.8;
+}
+
+/* Card Hover */
+.feature-card:hover {
+    transform: translateY(-8px);
+    background: #253449;
+    border-color: #3b82f6;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+    .feature {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .home-container h1 {
+        font-size: 34px;
+    }
+}
+
+@media (max-width: 600px) {
+    .home-container {
+        padding: 55px 20px;
+    }
+
+    .home-container h1 {
+        font-size: 28px;
+    }
+
+    .home-container > p {
+        font-size: 15px;
+        margin-bottom: 40px;
+    }
+
+    .feature {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .feature-card {
+        padding: 28px 22px;
+    }
+}

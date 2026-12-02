@@ -1,0 +1,141 @@
+<section class="calculate-container">
+    <!-- Main Heading -->
+    <h2>SIP Calculator</h2>
+
+    <p class="section-description">
+        Calculate your investment growth and plan your financial future.
+    </p>
+
+    <!-- Investment Details -->
+    <div class="input-summary">
+
+        <h3>Investment Details</h3>
+
+        <div class="investment-details">
+
+            <div class="detail-card">
+                <span class="detail-label">Monthly SIP Amount $</span>
+                <span class="detail-value"><input type="number" [(ngModel)]="monthlyAmount" (focus)="onFieldFocus('monthlyAmount')" (blur)="onFieldBlur()"></span>
+                    <!-- <span>Current Value : {{monthlyAmount}}</span> -->
+                     <!-- data binding with event and property  
+                     [value]="monthlyAmount"
+                    (input)="updateMonthlyAmount($event)" -->
+            </div>
+
+            <div class="detail-card">
+                <span class="detail-label">Investment Period (year)</span>
+                <span class="detail-value"><input type="number" [(ngModel)]="investmentPeriod"  (focus)="onFieldFocus('investmentPeriod')" (blur)="onFieldBlur()"></span>
+                    <!-- <span>Current Value : {{investmentPeriod}}</span> -->
+                     <!-- data binding with event and property  
+                     [value]="investmentPeriod"
+                    (input)="updatePeriodMethod($event)" -->
+            </div>
+
+            <div class="detail-card">
+                <span class="detail-label">Expected Annual Return %</span>
+                <span class="detail-value"><input type="number" [(ngModel)]="ExpextedReturn" (change)="onPeriodComplet($event)"  (focus)="onFieldFocus('ExpextedReturn')" (blur)="onFieldBlur()"></span>
+                    <!-- <span>Current Value : {{ExpextedReturn}}</span> -->
+                     <!-- data binding with event and property 
+                     [value]="ExpextedReturn"
+                    (input)="updateExpectedReturn($event)" -->
+            </div>
+
+            <div class="detail-card">
+                <span class="detail-label">Total Months of Investment</span>
+                <span class="detail-value">{{investmentPeriod * 12}} Months</span>
+            </div>
+
+            <div class="detail-card">
+                <span class="detail-label">Investment Duration</span>
+                <span class="detail-value">
+                    {{investmentPeriod > 5 ? 'Long Term' : 'Short Term'}}
+                </span>
+            </div>
+
+            <div class="detail-card">
+                <span class="detail-label">Yearly Investment Amount</span>
+                <span class="detail-value">${{CalculateYearlyInvestmentAmount()}}</span>
+                <span class="detail-value">Monthly Value:-${{monthlyAmount}}</span>
+            </div>
+            <!-- <span class="editing-hint">Currently Editing: {{currentlyEditing}}</span> -->
+
+        </div>
+
+    </div>
+
+        <!-- Calculate Button -->
+        <div class="action">
+            <button
+                [disabled]="monthlyAmount <= 0"
+                [title]="buttonToolTip"
+                (click)="calculateReturn()">
+                Calculate Return →
+            </button>
+        </div>
+
+    <!-- Investment Controls -->
+    <!-- <div class="controls-container">
+
+        <div class="amountControl">
+            <h4>Monthly SIP Amount</h4>
+            <button (click)="adjustAmount(500)">+ ₹500</button>
+            <button (click)="adjustAmount(-500)">- ₹500</button>
+        </div>
+
+        <div class="amountControl">
+            <h4>Investment Period</h4>
+            <button (click)="adjustYear(1)">+ Increase Year</button>
+            <button (click)="adjustYear(-1)">- Decrease Year</button>
+        </div>
+
+        <div class="amountControl">
+            <h4>Expected Return</h4>
+            <button (click)="adjustReturn(1)">+ Increase Return</button>
+            <button (click)="adjustReturn(-1)">- Decrease Return</button>
+        </div>
+
+    </div> -->
+
+    <!-- Calculated Returns -->
+    <div class="result-section">
+
+        <h3>Calculated Returns</h3>
+
+        <div class="result-cards">
+
+            <div class="result-card">
+                <div class="label">Total Investment</div>
+                <div class="amount">${{totalInvestment | currency:'INR':'symbol':'1.0-0':'en-IN' }}</div>
+            </div>
+
+            <div class="result-card">
+                <div class="label">Estimated Return</div>
+                <div class="amount">${{estimateReturn | currency:'INR':'symbol':'1.0-0':'en-IN' }}</div>
+            </div>
+
+            <div class="result-card">
+                <div class="label">Maturity Amount</div>
+                <div class="amount">${{maturityAmount | currency:'INR':'symbol':'1.0-0':'en-IN' }}</div>
+            </div>
+
+        </div>
+
+    
+
+        <!-- High Return Checkbox -->
+        <!-- <div class="checkBox">
+
+            <input
+                type="checkbox"
+                [checked]="ExpextedReturn >= 10"
+                id="highReturnCheckbox">
+
+            <label for="highReturnCheckbox">
+                High Return Investment
+            </label>
+
+        </div> -->
+
+    </div>
+
+</section>

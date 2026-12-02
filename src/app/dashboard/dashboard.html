@@ -1,0 +1,172 @@
+<!-- ==============================
+     DASHBOARD CONTAINER
+================================ -->
+
+<div class="dashboard-container">
+
+    <!-- MAIN DASHBOARD HEADING -->
+    <h2>Sales Dashboard</h2>
+
+    <!-- ==============================
+         PERFORMANCE METRICS SECTION
+    ================================ -->
+
+    <div class="metrics-section">
+
+        <h2>Performance Metrics</h2>
+
+        <!-- METRIC CARDS CONTAINER -->
+        <div class="metrics-cards">
+
+            <!-- ==============================
+                 CURRENT SALES CARD
+            ================================ -->
+
+            <!-- Apply SUCCESS class when sales meets or exceeds target -->
+            <!-- Apply DANGER class when sales is below target -->
+
+            <div class="metrics-card" 
+
+                [class.success]="salesValue>=targetValue"
+
+                [class.danger]="salesValue<targetValue">
+
+                <div class="lable">Current sales</div>
+
+                <!-- Display current sales with dynamic text color and formatted amount -->
+                <div class="value" [style.color]="getPerformanceColor()">
+                    {{formatAmount(salesValue)}}
+                </div>
+
+                @if(salesValue>targetValue){
+                    <div class="badge exceeded">Target Exceeded!</div>
+                }
+                @else if(salesValue==targetValue){
+                    <div class="badge achieved">Target Achieved!</div>
+                }
+                @else {
+                    <div class="badge below">Below Target!</div>
+                }
+
+                <!-- Currency formatting example: ₹75,000 -->
+                <!-- {{ salesValue | currency:'INR':'symbol':'1.0-0':'en-IN' }} -->
+
+            </div>
+
+
+            <!-- ==============================
+                 SALES TARGET CARD
+            ================================ -->
+
+            <!-- Always apply PURPLE class to Sales Target card -->
+            <div class="metrics-card" 
+
+                [class.purple]="true"
+            >
+
+                <div class="lable">Sales Target</div>
+
+                <!-- Display formatted sales target amount -->
+                <div class="value">{{formatAmount(targetValue)}}</div>
+
+            </div>
+
+
+            <!-- ==============================
+                 TARGET ACHIEVED CARD
+            ================================ -->
+
+            <!-- Apply SUCCESS class when target is achieved -->
+            <!-- Apply DANGER class when target is not achieved -->
+            <div [class]="'metrics-card '+ getPerformanceColor()">
+
+                <div class="lable">Target Achieved</div>
+
+                <!-- Calculate target achievement percentage and format to 1 decimal place -->
+                <div class="value">
+                    {{(salesValue/targetValue*100).toFixed(1)}}%
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    @if(shouldShowWarning()){
+        <div class="warning-message">
+            Warning: Sales are Critically low!
+        </div>
+    }
+    @else {
+          <div class="success-message">
+            Great job! Sales are on track
+        </div>
+
+    }
+
+
+    <!-- ==============================
+         SYSTEM STATUS SECTION
+    ================================ -->
+
+    <div class="status-section">
+
+        <h2>System status</h2>
+        
+        <!-- Apply SUCCESS class when system is active -->
+        <!-- Apply SUCCESS class when system is inactive -->
+        <!-- Display Active or Inactive status based on isActive -->
+        <div class="status-indicator" 
+
+            [class.success]="isActive"
+
+            [class.danger]="!isActive">
+
+            System is {{isActive? 'Active':'InActive'}}
+
+        </div>
+        <!-- // if true then runnning Smothly display -->
+         @if(isActive){
+            <div class="system-message online">
+                <span>System is Running Smothly</span>
+            </div>
+         }
+         @else {
+             <div class="system-message offline">
+                <span>System is Currently offline</span>
+            </div>
+
+         }
+    </div>
+   
+
+
+    <!-- ==============================
+         EMPLOYEE SECTION
+    ================================ -->
+
+    <div class="employee-grid">
+        <h3>Employee list</h3>
+        @if(employees && employees.length>0){ 
+        @for( emp of employees;track emp.id ;let idx=$index){
+            <div class="employee-card">
+                <h4>{{ idx+1 }}. {{emp.name}}</h4>
+                <p>Role: {{emp.role}}</p>
+                <p>Salary: {{emp.salary | currency:'INR':'symbol':'1.0-0':'en-IN'}}</p>              
+            </div>
+        }
+    }
+
+    <h3>High Performers</h3>
+    @for(performer of getHighPerformar();track performer.id ;let idx=$index){
+        <div class="highPerformerEmployeeCard">
+            @if(idx<3){
+            <span class="rank-badge"> Rank {{ idx+1 }}</span>
+            }
+            <strong>{{performer.name}} - </strong>
+            <span [style.color]="'green'"><b>{{performer.salary | currency:'INR':'symbol':'1.0-0':'en-IN'}}</b></span>
+        </div>
+    }
+    </div>
+
+</div>

@@ -1,0 +1,749 @@
+
+/* =========================================
+   SALES DASHBOARD - MAIN CONTAINER
+========================================= */
+
+.dashboard-container {
+    min-height: 100vh;
+    padding: 50px 8%;
+    background: #0f172a;
+    color: #f8fafc;
+    font-family: 'Poppins', sans-serif;
+}
+
+
+/* =========================================
+   MAIN HEADING
+========================================= */
+
+.dashboard-container > h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 40px;
+    color: #f8fafc;
+    text-align: center;
+}
+
+
+/* =========================================
+   PERFORMANCE METRICS SECTION
+========================================= */
+
+.metrics-section {
+    margin-bottom: 40px;
+}
+
+.metrics-section h2,
+.status-section h2 {
+    font-size: 21px;
+    font-weight: 600;
+    margin-bottom: 22px;
+    color: #cbd5e1;
+}
+
+
+/* =========================================
+   METRIC CARDS LAYOUT
+========================================= */
+
+.metrics-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+
+/* =========================================
+   COMMON METRIC CARD STYLE
+========================================= */
+
+.metrics-card {
+    padding: 30px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+
+    transition: all 0.3s ease;
+}
+
+
+/* Card Hover Effect */
+
+.metrics-card:hover {
+    transform: translateY(-6px);
+    border-color: #6366f1;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+
+/* Card Label */
+
+.metrics-card .lable {
+    font-size: 15px;
+    font-weight: 500;
+    color: #94a3b8;
+    margin-bottom: 15px;
+}
+
+
+/* Card Value */
+
+.metrics-card .value {
+    font-size: 32px;
+    font-weight: 700;
+    color: #f8fafc;
+}
+
+
+/* =========================================
+   SUCCESS - GREEN THEME
+========================================= */
+
+.metrics-card.success {
+    background: linear-gradient(145deg, #263f32, #273449);
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    border-left: 4px solid #34d399;
+}
+
+.metrics-card.success .lable {
+    color: #86efac;
+}
+
+.metrics-card.success .value {
+    color: #34d399;
+}
+
+
+/* =========================================
+   DANGER - RED THEME
+========================================= */
+
+.metrics-card.danger {
+    background: linear-gradient(145deg, #442b32, #273449);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-left: 4px solid #ef4444;
+}
+
+.metrics-card.danger .lable {
+    color: #fca5a5;
+}
+
+.metrics-card.danger .value {
+    color: #ef4444;
+}
+
+
+/* =========================================
+   PURPLE THEME - SALES TARGET
+========================================= */
+
+.metrics-card.purple {
+    background: linear-gradient(145deg, #352e50, #273449);
+    border: 1px solid rgba(167, 139, 250, 0.3);
+    border-left: 4px solid #a78bfa;
+}
+
+.metrics-card.purple .lable {
+    color: #c4b5fd;
+}
+
+.metrics-card.purple .value {
+    color: #a78bfa;
+}
+
+
+/* =========================================
+   WARNING - YELLOW THEME
+========================================= */
+
+.metrics-card.warning {
+    background: linear-gradient(145deg, #443d26, #273449);
+    border: 1px solid rgba(250, 204, 21, 0.3);
+    border-left: 4px solid #facc15;
+}
+
+.metrics-card.warning .lable {
+    color: #fde68a;
+}
+
+.metrics-card.warning .value {
+    color: #facc15;
+}
+
+
+/* =========================================
+   TARGET STATUS BADGES
+========================================= */
+
+/* Common Badge Style */
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    width: fit-content;
+    margin-top: 15px;
+    padding: 8px 15px;
+
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+
+    animation: badgeFadeIn 0.4s ease;
+}
+
+
+/* Target Exceeded - Green */
+
+.badge.exceeded {
+    background: rgba(52, 211, 153, 0.12);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.3);
+}
+
+.badge.exceeded::before {
+    content: "↑";
+    font-weight: 700;
+}
+
+
+/* Target Achieved - Blue */
+
+.badge.achieved {
+    background: rgba(56, 189, 248, 0.12);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.badge.achieved::before {
+    content: "✓";
+    font-weight: 700;
+}
+
+
+/* Below Target - Orange */
+
+.badge.below {
+    background: rgba(251, 191, 36, 0.12);
+    color: #fbbf24;
+    border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+.badge.below::before {
+    content: "↓";
+    font-weight: 700;
+}
+
+
+/* =========================================
+   LOW SALES WARNING MESSAGE
+========================================= */
+
+.warning-message {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin: 20px 0;
+    padding: 16px 20px;
+
+    background: linear-gradient(145deg, #442b26, #352b2b);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    border-left: 4px solid #ef4444;
+    border-radius: 12px;
+
+    color: #fca5a5;
+    font-size: 14px;
+    font-weight: 600;
+
+    animation: messageFadeIn 0.4s ease;
+}
+
+.warning-message::before {
+    content: "⚠";
+    font-size: 20px;
+    color: #f87171;
+}
+
+
+/* =========================================
+   SALES ON TRACK - SUCCESS MESSAGE
+========================================= */
+
+.success-message {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin: 20px 0;
+    padding: 16px 20px;
+
+    background: linear-gradient(145deg, #1e3b32, #1e293b);
+    border: 1px solid rgba(52, 211, 153, 0.25);
+    border-left: 4px solid #34d399;
+    border-radius: 12px;
+
+    color: #86efac;
+    font-size: 14px;
+    font-weight: 600;
+
+    animation: messageFadeIn 0.4s ease;
+}
+
+.success-message::before {
+    content: "✓";
+    font-size: 20px;
+    color: #34d399;
+}
+
+
+/* =========================================
+   SYSTEM STATUS SECTION
+========================================= */
+
+.status-section {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+
+    padding: 25px 30px;
+    margin-bottom: 40px;
+}
+
+
+/* =========================================
+   SYSTEM STATUS INDICATOR
+========================================= */
+
+/* Common Status Style */
+
+.status-indicator {
+    width: fit-content;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px 18px;
+
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* Active - Green */
+
+.status-indicator.success {
+    background: rgba(52, 211, 153, 0.12);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.3);
+}
+
+
+/* Inactive - Red */
+
+.status-indicator.danger {
+    background: rgba(239, 68, 68, 0.12);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+
+/* =========================================
+   SYSTEM MESSAGE - COMMON STYLE
+========================================= */
+
+.system-message {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: fit-content;
+    margin-top: 15px;
+    padding: 14px 18px;
+
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+
+    animation: systemFadeIn 0.4s ease;
+}
+
+
+/* System Online - Green */
+
+.system-message.online {
+    background: linear-gradient(145deg, #1e3b32, #1e293b);
+    border: 1px solid rgba(52, 211, 153, 0.25);
+    border-left: 4px solid #34d399;
+    color: #86efac;
+}
+
+.system-message.online::before {
+    content: "✓";
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 22px;
+    height: 22px;
+
+    background: rgba(52, 211, 153, 0.15);
+    color: #34d399;
+    border-radius: 50%;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* System Offline - Red */
+
+.system-message.offline {
+    background: linear-gradient(145deg, #442b32, #273449);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-left: 4px solid #ef4444;
+    color: #fca5a5;
+}
+
+.system-message.offline::before {
+    content: "✕";
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 22px;
+    height: 22px;
+
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+    border-radius: 50%;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   EMPLOYEE SECTION
+========================================= */
+
+.employee-section {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+
+    padding: 30px;
+    transition: all 0.3s ease;
+}
+
+
+/* Employee Heading */
+
+.employee-section h3 {
+    font-size: 21px;
+    font-weight: 600;
+    color: #f8fafc;
+    margin-bottom: 15px;
+}
+
+
+/* Employee Description */
+
+.employee-section p {
+    color: #94a3b8;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+
+
+/* =========================================
+   HIGH PERFORMERS SECTION
+========================================= */
+
+.employee-section h3 {
+    font-size: 21px;
+    font-weight: 600;
+    color: #f8fafc;
+    margin-bottom: 20px;
+}
+
+/* =========================================
+   HIGH PERFORMER BAR
+========================================= */
+
+.highPerformerEmployeeCard {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 16px 22px;
+    margin-bottom: 12px;
+
+    background: #1e293b;
+    border-left: 4px solid #38bdf8;
+    border-radius: 8px;
+
+    transition: all 0.3s ease;
+}
+
+/* HOVER EFFECT */
+
+.highPerformerEmployeeCard:hover {
+    background: #26364d;
+    transform: translateX(5px);
+    border-left-color: #4ade80;
+}
+
+/* EMPLOYEE DETAILS */
+
+.highPerformerEmployeeCard strong {
+    font-size: 15px;
+    font-weight: 600;
+    color: #f8fafc;
+}
+
+
+/* =========================================
+   RANK BADGE
+========================================= */
+
+.rank-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 6px 14px;
+    margin-right: 15px;
+
+    background: linear-gradient(135deg, #2563eb, #38bdf8);
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+
+    border-radius: 20px;
+
+    box-shadow: 0 3px 10px rgba(56, 189, 248, 0.2);
+}
+
+
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .highPerformerEmployeeCard {
+        padding: 14px;
+    }
+
+    .highPerformerEmployeeCard strong {
+        font-size: 13px;
+    }
+}
+
+
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+/* Badge Animation */
+
+@keyframes badgeFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Warning and Success Message Animation */
+
+@keyframes messageFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* System Message Animation */
+
+@keyframes systemFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN - TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+    .dashboard-container {
+        padding: 40px 5%;
+    }
+
+    .metrics-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* EMPLOYEE SECTION */
+
+.employee-section {
+    min-height: 100%;
+    padding: 40px 10%;
+    background: #0f172a;
+    color: #f8fafc;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* HEADING */
+
+.employee-section h3 {
+    font-size: 30px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+/* EMPLOYEE CARDS */
+
+.employee-section:has(.employee-card) {
+    display: block;
+}
+
+.employee-card {
+    display: inline-block;
+    vertical-align: top;
+    width: calc(33.333% - 30px);
+    box-sizing: border-box;
+    margin: 5px 15px 14px;
+    padding: 25px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    transition: all 0.3s ease;
+}
+
+.employee-card:hover {
+    transform: translateY(-7px);
+    border-color: #38bdf8;
+    box-shadow: 0 12px 25px rgba(56, 189, 248, 0.12);
+}
+
+/* EMPLOYEE NAME */
+
+.employee-card h4 {
+    font-size: 21px;
+    font-weight: 600;
+    color: #38bdf8;
+    margin: 0 0 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #334155;
+}
+
+/* EMPLOYEE DETAILS */
+
+.employee-card p {
+    font-size: 14px;
+    color: #cbd5e1;
+    margin: 12px 0;
+}
+
+/* SALARY */
+
+.employee-card p:last-child {
+    color: #4ade80;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .employee-card {
+        width: calc(50% - 30px);
+    }
+}
+
+@media (max-width: 600px) {
+    .employee-card {
+        width: 100%;
+        margin: 0 0 18px;
+    }
+}
+
+
+
+/* =========================================
+   RESPONSIVE DESIGN - MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .dashboard-container {
+        padding: 30px 5%;
+    }
+
+    .dashboard-container > h2 {
+        font-size: 26px;
+    }
+
+    .metrics-cards {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .metrics-card {
+        padding: 25px;
+    }
+
+    .metrics-card .value {
+        font-size: 28px;
+    }
+
+    .status-section,
+    .employee-section {
+        padding: 22px;
+    }
+
+    .system-message {
+        width: 100%;
+    }
+}

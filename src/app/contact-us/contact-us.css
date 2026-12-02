@@ -1,0 +1,284 @@
+
+/* ==============================
+   CONTACT SECTION
+================================ */
+
+.contact-container {
+    min-height: 85vh;
+    padding: 80px 8%;
+    background: #0f172a;
+    color: #f8fafc;
+}
+
+/* Section Heading */
+.contact-container > h2 {
+    text-align: center;
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 55px;
+    color: #f8fafc;
+}
+
+.contact-container > h2::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 4px;
+    background: #3b82f6;
+    margin: 12px auto 0;
+    border-radius: 5px;
+}
+
+/* ==============================
+   CONTACT CONTENT
+================================ */
+
+.contact-content {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 35px;
+    align-items: stretch;
+}
+
+/* ==============================
+   CONTACT INFORMATION
+================================ */
+
+.contact-info {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 40px 30px;
+}
+
+.contact-info h3 {
+    font-size: 24px;
+    color: #60a5fa;
+    margin-bottom: 20px;
+}
+
+/* Contact Description */
+.contact-info > p {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+/* Contact Details */
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* Contact Item */
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+/* Contact Icons */
+.contact-item .icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #263b59;
+    border-radius: 10px;
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+/* Contact Item Heading */
+.contact-item h4 {
+    color: #60a5fa;
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+/* Contact Item Paragraph */
+.contact-item p {
+    color: #cbd5e1;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* ==============================
+   CONTACT FORM
+================================ */
+
+.contact-form {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 40px 35px;
+}
+
+/* Form Heading */
+.contact-form h3 {
+    font-size: 22px;
+    color: #60a5fa;
+    margin-bottom: 25px;
+}
+
+/* Form Layout */
+.contact-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Form Groups */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+/* Labels */
+.form-group label {
+    color: #cbd5e1;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Input Fields */
+.contact-form input,
+.contact-form textarea {
+    /* width: 100%; */
+    padding: 15px 18px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    outline: none;
+    color: #f8fafc;
+    font-family: inherit;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+/* Placeholder */
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: #94a3b8;
+}
+
+/* Input Focus */
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* Textarea */
+.contact-form textarea {
+    resize: vertical;
+    min-height: 130px;
+}
+
+/* ==============================
+   SUBMIT BUTTON
+================================ */
+
+.contact-form .submit {
+    width: 100%;
+    padding: 14px 22px;
+    background: #2563eb;
+    border: none;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Button Hover */
+.contact-form .submit:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+}
+
+/* ==============================
+   CARD HOVER EFFECTS
+================================ */
+
+.contact-info,
+.contact-form {
+    transition: all 0.3s ease;
+}
+
+.contact-info:hover,
+.contact-form:hover {
+    border-color: #3b82f6;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 768px) {
+
+    .contact-container {
+        padding: 60px 6%;
+    }
+
+    .contact-container > h2 {
+        font-size: 30px;
+        margin-bottom: 40px;
+    }
+
+    .contact-content {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .contact-info,
+    .contact-form {
+        padding: 30px 25px;
+    }
+}
+
+/* Mobile Screens */
+@media (max-width: 480px) {
+
+    .contact-container {
+        padding: 45px 20px;
+    }
+
+    .contact-container > h2 {
+        font-size: 27px;
+    }
+
+    .contact-info h3 {
+        font-size: 21px;
+    }
+
+    .contact-form h3 {
+        font-size: 20px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+        padding: 13px;
+    }
+
+    .contact-item {
+        gap: 12px;
+    }
+
+    .contact-item .icon {
+        width: 38px;
+        height: 38px;
+        font-size: 17px;
+    }
+}

@@ -1,0 +1,116 @@
+
+/* About Section */
+.about-container {
+    min-height: 80vh;
+    padding: 80px 8%;
+    background: #111827;
+    color: #f8fafc;
+}
+
+/* Main Heading */
+.about-container > h2 {
+    text-align: center;
+    font-size: 36px;
+    font-weight: 700;
+    color: #f8fafc;
+    margin-bottom: 55px;
+    position: relative;
+}
+
+/* Heading Underline */
+.about-container > h2::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 4px;
+    background: #3b82f6;
+    margin: 12px auto 0;
+    border-radius: 5px;
+}
+
+/* About Wrapper */
+.about-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+/* About Cards */
+.about-content,
+.mission {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 40px 35px;
+    transition: all 0.3s ease;
+}
+
+/* Card Headings */
+.about-content h3,
+.mission h3 {
+    font-size: 23px;
+    font-weight: 600;
+    color: #60a5fa;
+    margin-bottom: 20px;
+}
+
+/* Card Paragraphs */
+.about-content p,
+.mission p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #cbd5e1;
+    text-align: justify;
+}
+
+/* Hover Effects */
+.about-content:hover,
+.mission:hover {
+    transform: translateY(-7px);
+    border-color: #3b82f6;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .about-container {
+        padding: 60px 6%;
+    }
+
+    .about-container > h2 {
+        font-size: 30px;
+        margin-bottom: 40px;
+    }
+
+    .about-wrapper {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .about-content,
+    .mission {
+        padding: 30px 25px;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-container {
+        padding: 45px 20px;
+    }
+
+    .about-container > h2 {
+        font-size: 27px;
+    }
+
+    .about-content h3,
+    .mission h3 {
+        font-size: 20px;
+    }
+
+    .about-content p,
+    .mission p {
+        font-size: 14px;
+    }
+}

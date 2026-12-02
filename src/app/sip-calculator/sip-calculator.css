@@ -1,0 +1,437 @@
+
+/* =========================================
+   1. MAIN SIP CALCULATOR CONTAINER
+========================================= */
+
+.calculate-container {
+    min-height: 100vh;
+    padding: 10px 7%;
+    background: #0f172a;
+    color: #f8fafc;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* =========================================
+   2. MAIN HEADING
+========================================= */
+
+.calculate-container > h2 {
+    text-align: center;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+
+    background: linear-gradient(90deg, #38bdf8, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.section-description {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 15px;
+    margin-bottom: 40px;
+}
+
+/* =========================================
+   3. INVESTMENT DETAILS SECTION
+========================================= */
+
+.input-summary {
+    background: #1e293b;
+    padding: 25px;
+    border: 1px solid #334155;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+.input-summary h3,
+.result-section h3 {
+    font-size: 22px;
+    font-weight: 600;
+    color: #e2e8f0;
+    margin-bottom: 28px;
+    border-left: 4px solid #38bdf8;
+    padding-left: 10px;
+}
+
+/* =========================================
+   4. INVESTMENT DETAILS GRID
+   3 COLUMNS - 2 ROWS
+========================================= */
+
+.investment-details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* =========================================
+   5. DETAIL CARDS
+========================================= */
+
+.detail-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+
+    min-width: 0;
+    min-height: 115px;
+    padding: 15px;
+
+    background: #273449;
+    border: 1px solid #3b4b63;
+    border-radius: 14px;
+
+    transition: all 0.3s ease;
+}
+
+.detail-card:hover {
+    transform: translateY(-4px);
+    border-color: #64748b;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Detail Labels */
+
+.detail-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #94a3b8;
+}
+
+/* Detail Values */
+
+.detail-value {
+    display: block;
+    width: 100%;
+    font-size: 20px;
+    font-weight: 600;
+    color: #f1f5f9;
+}
+
+/* =========================================
+   6. INPUT FIELDS
+========================================= */
+
+.detail-value input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 12px 14px;
+
+    background: #0f172a;
+    color: #f8fafc;
+
+    border: 1px solid #475569;
+    border-radius: 9px;
+
+    outline: none;
+    font-size: 17px;
+    font-weight: 600;
+
+    transition: all 0.3s ease;
+}
+
+.detail-value input:hover {
+    border-color: #64748b;
+}
+
+.detail-value input:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+}
+
+/* =========================================
+   7. ADDITIONAL INFORMATION CARDS
+   DIFFERENT ACCENT COLORS
+========================================= */
+
+/* Total Months - PURPLE */
+
+.detail-card:nth-child(4) {
+    border-left: 4px solid #a78bfa;
+    background: linear-gradient(145deg, #302c4c, #273449);
+}
+
+.detail-card:nth-child(4) .detail-label {
+    color: #c4b5fd;
+}
+
+.detail-card:nth-child(4) .detail-value {
+    color: #c4b5fd;
+}
+
+/* Investment Duration - ORANGE */
+
+.detail-card:nth-child(5) {
+    border-left: 4px solid #fb923c;
+    background: linear-gradient(145deg, #443326, #273449);
+}
+
+.detail-card:nth-child(5) .detail-label {
+    color: #fdba74;
+}
+
+.detail-card:nth-child(5) .detail-value {
+    color: #fb923c;
+}
+
+/* Yearly Investment Amount - CYAN */
+
+.detail-card:nth-child(6) {
+    border-left: 4px solid #22d3ee;
+    background: linear-gradient(145deg, #1d3d49, #273449);
+}
+
+.detail-card:nth-child(6) .detail-label {
+    color: #67e8f9;
+}
+
+.detail-card:nth-child(6) .detail-value {
+    color: #22d3ee;
+}
+
+/* Monthly Value - Smaller Text */
+
+.detail-card:nth-child(6) .detail-value:last-child {
+    font-size: 13px;
+    font-weight: 500;
+    color: #a5f3fc;
+}
+
+/* =========================================
+   8. CALCULATE BUTTON
+========================================= */
+
+.action {
+    display: flex;
+    justify-content: center;
+    margin: 35px 0 50px;
+}
+
+.action button {
+    padding: 15px 38px;
+
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #ffffff;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+
+    cursor: pointer;
+
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+    transition: all 0.3s ease;
+}
+
+.action button:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(37, 99, 235, 0.4);
+}
+
+.action button:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.action button:disabled {
+    background: #475569;
+    color: #94a3b8;
+    cursor: not-allowed;
+    box-shadow: none;
+    opacity: 0.6;
+}
+
+/* =========================================
+   9. CALCULATED RETURNS SECTION
+========================================= */
+
+.result-section {
+    background: #1e293b;
+    padding: 25px;
+    border: 1px solid #334155;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+    margin-bottom: 30px;
+}
+
+/* =========================================
+   10. RESULT CARDS
+   ALL THREE IN ONE LINE
+========================================= */
+
+.result-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    align-items: stretch;
+}
+
+.result-card {
+    position: relative;
+    overflow: hidden;
+
+    min-width: 0;
+    padding: 28px 24px;
+
+    background: linear-gradient(145deg, #273449, #1e293b);
+    border: 1px solid #3b4b63;
+    border-radius: 14px;
+
+    transition: all 0.3s ease;
+}
+
+/* Top Accent Line */
+
+.result-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 4px;
+
+    background: linear-gradient(90deg, #38bdf8, #818cf8);
+}
+
+.result-card:hover {
+    transform: translateY(-5px);
+    border-color: #64748b;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Result Labels */
+
+.result-card .label {
+    color: #94a3b8;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 16px;
+}
+
+/* Result Amounts */
+
+.result-card .amount {
+    color: #38bdf8;
+    font-size: 27px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   11. MATURITY AMOUNT - GREEN HIGHLIGHT
+========================================= */
+
+.result-card:nth-child(3) {
+    background: linear-gradient(145deg, #153d32, #1e293b);
+    border: 1px solid #166534;
+}
+
+.result-card:nth-child(3)::before {
+    background: linear-gradient(90deg, #22c55e, #4ade80);
+}
+
+.result-card:nth-child(3) .label {
+    color: #86efac;
+}
+
+.result-card:nth-child(3) .amount {
+    color: #4ade80;
+}
+
+.result-card:nth-child(3):hover {
+    border-color: #22c55e;
+    box-shadow: 0 10px 25px rgba(34, 197, 94, 0.12);
+}
+
+/* =========================================
+   12. TABLET RESPONSIVE
+========================================= */
+
+@media screen and (max-width: 900px) {
+
+    .calculate-container {
+        padding: 55px 5%;
+    }
+
+    .investment-details {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .result-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* =========================================
+   13. MOBILE RESPONSIVE
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+    .calculate-container {
+        padding: 40px 18px;
+    }
+
+    .calculate-container > h2 {
+        font-size: 28px;
+    }
+
+    .section-description {
+        font-size: 13px;
+        margin-bottom: 35px;
+    }
+
+    .input-summary,
+    .result-section {
+        padding: 22px 16px;
+    }
+
+    .input-summary h3,
+    .result-section h3 {
+        font-size: 19px;
+        margin-bottom: 22px;
+    }
+
+    .investment-details,
+    .result-cards {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .detail-card {
+        min-height: 105px;
+        padding: 18px;
+    }
+
+    .detail-value {
+        font-size: 18px;
+    }
+
+    .result-card {
+        padding: 24px 20px;
+    }
+
+    .result-card .amount {
+        font-size: 24px;
+    }
+
+    .action {
+        margin: 28px 0 38px;
+    }
+
+    .action button {
+        width: 100%;
+        padding: 15px;
+    }
+
+}

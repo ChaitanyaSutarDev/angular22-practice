@@ -1,0 +1,200 @@
+
+/* ==============================
+   BLOG SECTION
+================================ */
+
+.blog-container {
+    min-height: 100vh;
+    padding: 80px 8%;
+    background: #0f172a;
+    color: #f8fafc;
+}
+
+/* ==============================
+   BLOG HEADER
+================================ */
+
+.blog-header {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.blog-header h2 {
+    font-size: 36px;
+    font-weight: 700;
+    color: #f8fafc;
+    margin-bottom: 15px;
+}
+
+.blog-header h2::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 4px;
+    background: #3b82f6;
+    margin: 12px auto 0;
+    border-radius: 5px;
+}
+
+.blog-header p {
+    color: #94a3b8;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* ==============================
+   BLOG CONTENT
+================================ */
+
+.blog-content {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+/* ==============================
+   BLOG CARD
+================================ */
+
+.blog-card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.blog-card:hover {
+    transform: translateY(-8px);
+    border-color: #3b82f6;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+/* ==============================
+   BLOG IMAGE
+================================ */
+
+.blog-image {
+    height: 210px;
+    position: relative;
+    overflow: hidden;
+}
+
+.blog-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.blog-card:hover .blog-image img {
+    transform: scale(1.08);
+}
+
+/* Category Badge */
+.blog-category {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #2563eb;
+    color: #ffffff;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ==============================
+   BLOG INFORMATION
+================================ */
+
+.blog-info {
+    padding: 25px;
+}
+
+.blog-date {
+    color: #60a5fa;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.blog-info h3 {
+    font-size: 19px;
+    font-weight: 600;
+    color: #f8fafc;
+    margin: 14px 0;
+    line-height: 1.5;
+    transition: color 0.3s ease;
+}
+
+.blog-card:hover .blog-info h3 {
+    color: #60a5fa;
+}
+
+.blog-info p {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+/* ==============================
+   READ MORE BUTTON
+================================ */
+
+.read-more {
+    display: inline-block;
+    color: #60a5fa;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.read-more:hover {
+    color: #93c5fd;
+    transform: translateX(5px);
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 992px) {
+
+    .blog-content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .blog-container {
+        padding: 55px 20px;
+    }
+
+    .blog-header h2 {
+        font-size: 29px;
+    }
+
+    .blog-header p {
+        font-size: 14px;
+    }
+
+    .blog-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .blog-image {
+        height: 220px;
+    }
+
+    .blog-info {
+        padding: 22px;
+    }
+
+}
