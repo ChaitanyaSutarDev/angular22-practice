@@ -1,59 +1,172 @@
-# AngularPractice
+# Angular Practice Web Application
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.4.
+A responsive multi-page web application developed using Angular. This project demonstrates practical implementation of Angular concepts, component-based architecture, routing, data binding, event handling, conditional rendering, and financial calculations.
 
-## Development server
+## 🚀 Project Overview
 
-To start a local development server, run:
+This application is developed as part of my Angular learning journey to understand and practice modern frontend development concepts through practical implementation.
+
+It contains multiple modules, including a SIP Investment Calculator and Sales Dashboard, along with informational pages.
+
+## 🛠️ Technologies Used
+
+- **Frontend:** Angular 22, TypeScript
+- **Markup:** HTML5
+- **Styling:** CSS3
+- **Forms:** Angular Forms Module
+- **Routing:** Angular Router
+- **Libraries:** RxJS
+- **Development Tools:** Visual Studio Code, Angular CLI, npm
+
+## ✨ Features
+
+### 1. Home Page
+- Application introduction.
+- Feature cards highlighting Angular development.
+- Component-based layout.
+
+### 2. About Us
+- About the application.
+- Mission and project information.
+
+### 3. Blog
+- Blog cards with images.
+- Angular, programming, and technology articles.
+- Article descriptions.
+
+### 4. Contact Us
+- Contact information section.
+- Contact form UI with input validation attributes.
+
+### 5. SIP Investment Calculator
+- Calculate total investment based on monthly SIP amount.
+- Select investment duration in years.
+- Enter expected annual return percentage.
+- Calculate estimated returns and maturity amount.
+- Display investment summary.
+- Currency formatting using Angular CurrencyPipe.
+
+### 6. Sales Dashboard
+- Current sales and sales target metrics.
+- Target achievement percentage.
+- Dynamic performance indicators.
+- Conditional warning and success messages.
+- System status display.
+- Employee list with salary information.
+- High-performing employee identification.
+- Dynamic CSS class and style binding.
+
+## 📚 Angular Concepts Practiced
+
+- Components and component-based architecture.
+- Angular Routing and RouterLink.
+- Property Binding and Event Binding.
+- Two-Way Data Binding using `ngModel`.
+- Structural Control Flow: `@if`, `@else`, and `@for`.
+- Conditional CSS Class Binding.
+- Dynamic Style Binding.
+- Angular Pipes and CurrencyPipe.
+- TypeScript Classes, Methods, and Interfaces through typed data structures.
+- Mathematical calculations and business logic.
+- Component lifecycle using `OnInit`.
+
+## 📂 Project Structure
+
+```text
+AngularPacticeWithProject/
+│
+├── public/
+│
+├── src/
+│   ├── app/
+│   │   ├── header/
+│   │   ├── home/
+│   │   ├── about-us/
+│   │   ├── blog/
+│   │   ├── contact-us/
+│   │   ├── sip-calculator/
+│   │   ├── dashboard/
+│   │   │
+│   │   ├── app.ts
+│   │   ├── app.html
+│   │   ├── app.css
+│   │   └── app.routes.ts
+│   │
+│   ├── index.html
+│   ├── main.ts
+│   └── styles.css
+│
+├── angular.json
+├── package.json
+└── README.md
+```
+
+## ⚙️ Installation and Setup
+
+### Prerequisites
+
+- Node.js
+- npm
+- Angular CLI
+- Visual Studio Code (recommended)
+
+### Step 1: Clone Repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+### Step 2: Navigate to Project
+
+```bash
+cd AngularPacticeWithProject
+```
+
+### Step 3: Install Dependencies
+
+```bash
+npm install
+```
+
+### Step 4: Run Application
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### Step 5: Open in Browser
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```text
+http://localhost:4200/
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## 🏗️ Build
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+To generate a production build:
 
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## 🧪 Testing
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+To execute unit tests:
 
 ```bash
 ng test
 ```
 
-## Running end-to-end tests
+## 👨‍💻 Author
 
-For end-to-end (e2e) testing, run:
+**Chaitanya Sutar**
 
-```bash
-ng e2e
-```
+Software Developer | Angular & .NET Developer
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+- GitHub: https://github.com/ChaitanyaSutarDev
+- LinkedIn: https://linkedin.com/in/chaitanya-sutarr
 
-## Additional Resources
+---
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+⭐ If you find this project useful, feel free to explore the source code and learn from the implementation.
+
+**Thank you for visiting my project!**
