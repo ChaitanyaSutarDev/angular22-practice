@@ -13,7 +13,7 @@ export class Dashboard {
   targetValue:number=100000;
 
   performance:string='Avarage'; // poor,avarage,excellent
-  isActive:boolean=false;
+  isActive:boolean=true;
   statusColor:string='green';
   
   // employee data for list demonstration
@@ -24,8 +24,8 @@ export class Dashboard {
     {id:2,name:'pratap',role:'QA',salary:80000},
     {id:3,name:'cvarkhya',role:'Police',salary:70000},
     {id:4,name:'arjun',role:'Data-Analyst',salary:78000},
-    {id:5,name:'Ananya',role:'bacchan',salary:88},
-    {id:6,name:'sharyu',role:'bacchan2',salary:87},
+    {id:5,name:'Ananya',role:'Python-developer',salary:60000},
+    {id:6,name:'sharyu',role:'React-developer',salary:50000},
   ]
 
   // format values amount like 1L,75k
